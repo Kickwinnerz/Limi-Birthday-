@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Green Hacker Glow — Mega Birthday + I LOVE YOU (50+ Effects)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+  /* ================= Reset & base ================= */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:#010204; color:#bfffbf;
+    display:flex;align-items:center;justify-content:center;padding:18px;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    overflow:hidden;
+  }
+  a{color:inherit}
+  button{font-family:inherit}
+
+  /* ================= Layout ================= */
+  .wrap{
+    width:min(1200px,98vw);
+    height:min(880px,96vh);
+    background:linear-gradient(180deg, rgba(0,0,0,0.24), rgba(0,0,0,0.44));
+    border-radius:18px;padding:18px;position:relative;overflow:hidden;
+    border:1px solid rgba(0,255,120,0.06);box-shadow:0 30px 80px rgba(0,0,0,0.6);
+    display:grid;grid-template-columns: 1fr 360px;gap:16px;
+  }
+
+  /* ================= Canvas layers (effects) ================= */
+  .layer{position:absolute;inset:0;pointer-events:none;z-index:5}
+  canvas.full{position:absolute;inset:0;display:block;z-index:5}
+  .bg-grid{position:absolute;inset:0;background-image:
+    linear-gradient(90deg, rgba(0,255,120,0.02) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(0,255,120,0.02) 1px, transparent 1px);
+    background-size: 36px 36px,36px 36px;mix-blend-mode:screen;opacity:0.7;z-index:2}
+
+  /* ================= Main card ================= */
+  .card{
+    position:relative;z-index:10;padding:28px;border-radius:12px;
+    background:linear-gradient(180deg, rgba(2,8,2,0.46), rgba(0,0,0,0.6));
+    border:1px solid rgba(0,255,120,0.08);box-shadow:0 10px 40px rgba(0,255,120,0.03);
+    overflow:hidden;height:100%;
+  }
+  .controls{
+    position:relative;z-index:20;padding:14px;border-radius:12px;
+    background:linear-gradient(180deg, rgba(0,0,0,0.16), rgba(0,0,0,0.26));
+    border:1px solid rgba(0,255,120,0.06); height:100%; overflow:auto;
+  }
+
+  /* ================= Header ================= */
+  .hdr{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .logo{
+    width:56px;height:56px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg, rgba(0,255,120,0.06), rgba(0,255,120,0.01));
+    border:1px solid rgba(0,255,120,0.12); font-weight:800;color:#001100;font-family:monospace;
+  }
+  .ttl{font-size:18px;font-weight:800;color:#eaffef;letter-spacing:1px}
+  .sub{font-size:12px;color:#9ffeb1;opacity:0.95}
+
+  /* ================= CENTERPIECE ================ */
+  .center{
+    height:calc(100% - 80px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  }
+
+  .mainPlate{
+    width:min(820px,92%);max-width:92%;
+    border-radius:16px;padding:20px;position:relative;
+    background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.28));
+    border:1px solid rgba(0,255,120,0.06);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;
+  }
+
+  .bigText{
+    font-family: "Impact", "Segoe UI Black", system-ui;
+    font-size:72px; font-weight:900; letter-spacing:4px;
+    color:#dfffd8; text-align:center; line-height:1;
+    text-shadow: 0 0 20px rgba(0,255,120,0.18), 0 0 40px rgba(0,255,120,0.12);
+    transition: transform .25s ease, text-shadow .25s ease;
+    z-index:30;
+  }
+
+  .love{
+    color:#ffd1e8;
+    text-shadow:
+      0 0 8px rgba(255,70,150,0.18),
+      0 0 30px rgba(255,70,150,0.08),
+      0 0 60px rgba(0,255,120,0.04);
+    font-size:84px;
+  }
+
+  .subText{font-size:14px;color:#cffff0;opacity:0.95}
+
+  /* ================= Controls side ================= */
+  .panelTitle{font-weight:800;margin-bottom:8px;color:#dfffd8}
+  .effectsList{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px}
+  .effectItem{display:flex;gap:8px;align-items:center}
+  input[type="checkbox"]{width:18px;height:18px}
+
+  .btnRow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .btn{
+    background:transparent;border:1px solid rgba(0,255,120,0.12);
+    color:#dfffd8;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:700;
+  }
+  .btn.primary{background:linear-gradient(90deg, rgba(0,255,120,0.08), rgba(0,255,120,0.02));border:1px solid rgba(0,255,120,0.22)}
+
+  /* ================ Effect-specific helper classes ================= */
+  .glowPulse{animation:glowPulse 1.6s ease-in-out infinite}
+  @keyframes glowPulse{
+    0%{text-shadow:0 0 6px rgba(0,255,120,0.12), 0 0 24px rgba(0,255,120,0.06); transform:scale(1)}
+    50%{text-shadow:0 0 28px rgba(0,255,120,0.32), 0 0 80px rgba(0,255,120,0.18); transform:scale(1.03)}
+    100%{text-shadow:0 0 6px rgba(0,255,120,0.12), transform:scale(1)}
+  }
+
+  .heartbeat{animation:heartbeat 1s infinite}
+  @keyframes heartbeat{
+    0%{transform:scale(1)}
+    25%{transform:scale(1.06)}
+    40%{transform:scale(0.98)}
+    60%{transform:scale(1.03)}
+    100%{transform:scale(1)}
+  }
+
+  /* matrix rain */
+  .matrixCanvas{mix-blend-mode:screen;opacity:0.6;filter:blur(0.4px) saturate(140%)}
+
+  /* floating hearts overlay */
+  .heart{position:absolute;width:48px;height:48px;opacity:0.95;mix-blend-mode:screen;z-index:12;pointer-events:none;transform-origin:center}
+
+  /* 3D cube */
+  .cubeWrap{width:180px;height:180px;perspective:900px}
+  .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spinCube 9s linear infinite}
+  .cubeFace{position:absolute;inset:0;border-radius:12px;display:grid;place-items:center;font-weight:900}
+  .cubeFace:nth-child(1){transform:rotateY(0deg) translateZ(90px);background:linear-gradient(180deg,#001100,#022)}
+  .cubeFace:nth-child(2){transform:rotateY(90deg) translateZ(90px);background:linear-gradient(180deg,#021,#011)}
+  .cubeFace:nth-child(3){transform:rotateY(180deg) translateZ(90px);background:linear-gradient(180deg,#001114,#022)}
+  .cubeFace:nth-child(4){transform:rotateY(-90deg) translateZ(90px);background:linear-gradient(180deg,#011,#012)}
+  .cubeFace:nth-child(5){transform:rotateX(90deg) translateZ(90px);background:linear-gradient(180deg,#022,#001)}
+  .cubeFace:nth-child(6){transform:rotateX(-90deg) translateZ(90px);background:linear-gradient(180deg,#033,#012)}
+  @keyframes spinCube{0%{transform:rotateX(0) rotateY(0)}100%{transform:rotateX(360deg) rotateY(360deg)}}
+
+  /* glitch text */
+  .glitch{position:relative}
+  .glitch::before,.glitch::after{
+    content:attr(data-text);
+    position:absolute;left:0;top:0;width:100%;height:100%;
+    overflow:hidden;
+    clip-path:rect(0,9999px,0,0);
+  }
+  .glitch::before{left:2px;text-shadow:-2px 0 rgba(255,0,100,0.6);animation:glitchTop .9s infinite linear}
+  .glitch::after{left:-2px;text-shadow:-2px 0 rgba(0,255,120,0.6);animation:glitchBot .8s infinite linear}
+  @keyframes glitchTop{0%{clip-path:rect(0,9999px,0,0)}20%{clip-path:rect(8px,9999px,36px,0)}40%{clip-path:rect(0,9999px,0,0)}60%{clip-path:rect(12px,9999px,56px,0)}80%{clip-path:rect(0,9999px,0,0)}100%{clip-path:rect(0,9999px,0,0)}}
+  @keyframes glitchBot{0%{clip-path:rect(0,9999px,0,0)}25%{clip-path:rect(20px,9999px,80px,0)}45%{clip-path:rect(0,9999px,0,0)}70%{clip-path:rect(4px,9999px,40px,0)}100%{clip-path:rect(0,9999px,0,0)}}
+
+  /* chromatic aberration */
+  .chromatic{filter:contrast(1.02) saturate(1.2) hue-rotate(8deg)}
+
+  /* shimmer */
+  .shimmer{position:relative;overflow:hidden}
+  .shimmer::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(120deg, rgba(255,255,255,0.02), rgba(255,255,255,0.18), rgba(255,255,255,0.02));
+    transform:translateX(-120%);animation:shimmerMove 2.6s linear infinite;
+    mix-blend-mode:overlay;opacity:0.9;
+  }
+  @keyframes shimmerMove{to{transform:translateX(120%)}}
+
+  /* VHS & noise */
+  .vhs::after{
+    content:"";position:absolute;inset:0;background-image:
+      repeating-linear-gradient(180deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 3px);
+    mix-blend-mode:overlay;opacity:0.06;pointer-events:none
+  }
+  .staticNoise{position:absolute;inset:0;z-index:40;opacity:0.03;background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><rect width="20" height="20" fill="%23000300"/><circle cx="4" cy="3" r="0.6" fill="%2300ff88"/></svg>');background-repeat:repeat}
+
+  /* rotating gradient border */
+  .rotBorder{position:relative}
+  .rotBorder::before{
+    content:"";position:absolute;inset:-2px;background:conic-gradient(from 0deg, rgba(0,255,120,0.08), rgba(255,100,200,0.06), rgba(0,255,120,0.04));
+    z-index:-1;border-radius:14px;filter:blur(8px);opacity:0.8;animation:rot 8s linear infinite;
+  }
+  @keyframes rot{to{transform:rotate(360deg)}}
+
+  /* ripple */
+  .rippleWave{position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(0,255,120,0.06), transparent 20%);mix-blend-mode:screen;pointer-events:none}
+
+  /* floating blobs */
+  .blob{position:absolute;border-radius:50%;filter:blur(28px);opacity:0.12;mix-blend-mode:screen;pointer-events:none}
+
+  /* cursor trail */
+  .trailDot{position:fixed;width:8px;height:8px;border-radius:99px;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen}
+
+  /* neon underline */
+  .neonUnder{position:relative}
+  .neonUnder::after{
+    content:"";position:absolute;left:8%;right:8%;bottom:-8px;height:6px;border-radius:6px;background:linear-gradient(90deg,#00ff90,#ff6fa8);filter:blur(8px);opacity:0.6;transform:scaleX(1);
+  }
+
+  /* floating particles (css simple) */
+  .tinyParticle{position:absolute;width:6px;height:6px;border-radius:99px;opacity:0.95;mix-blend-mode:screen}
+
+  /* glass panel effect for controls */
+  .controls{backdrop-filter: blur(6px) saturate(120%);}
+
+  /* responsive */
+  @media (max-width:980px){
+    .wrap{grid-template-columns:1fr;grid-auto-rows:min-content;height:auto;padding-bottom:26px}
+    .controls{height:auto;max-height:48vh}
+    .center{padding-bottom:18px}
+    .bigText{font-size:48px}
+    .love{font-size:56px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap" id="wrap">
+
+    <!-- background layers -->
+    <div class="bg-grid layer" id="bgGrid"></div>
+    <canvas class="layer full matrixCanvas" id="matrixCanvas"></canvas>
+    <canvas class="layer full" id="particleCanvas"></canvas>
+    <div class="layer rippleWave" id="rippleWave" style="--mx:50%;--my:50%;opacity:0"></div>
+    <div class="layer staticNoise"></div>
+    <!-- floating blob examples -->
+    <div class="layer" id="blobLayer"></div>
+    <div class="layer" id="heartLayer"></div>
+    <div class="layer" id="tinyParticlesLayer"></div>
+    <div class="layer" id="trailLayer"></div>
+
+    <!-- main card -->
+    <div class="card">
+      <div class="hdr">
+        <div class="logo">GH</div>
+        <div>
+          <div class="ttl">Green Hacker Glow — Mega Effects</div>
+          <div class="sub">Birthday wishes + <strong>I LOVE YOU ❤️</strong> — toggle 50+ effects</div>
+        </div>
+      </div>
+
+      <div class="center">
+        <div class="mainPlate rotBorder vhs shimmer">
+          <div id="bigText" class="bigText love glitch neonUnder" data-text="I LOVE YOU ❤️">I LOVE YOU ❤️</div>
+          <div id="smallNote" class="subText">Janamdin Mubarak — Limi Ka & Porpse</div>
+
+          <div style="display:flex;gap:10px;margin-top:12px;align-items:center">
+            <button class="btn primary" id="allBtn">Apply All Effects</button>
+            <button class="btn" id="randomBtn">Randomize</button>
+            <button class="btn" id="stopAllBtn">Clear Effects</button>
+            <button class="btn" id="saveBtn">Save as Image</button>
+            <button class="btn" id="downloadBtn">Save Wish Text</button>
+          </div>
+
+          <div style="margin-top:8px;font-size:12px;color:#bfffbf;opacity:0.9">Tip: press 1..9 keys for quick presets; press C for confetti</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- controls -->
+    <div class="controls">
+      <div class="panelTitle">Effects (toggle individually)</div>
+      <div class="effectsList" id="effectsList">
+        <!-- JS will populate 50+ items -->
+      </div>
+
+      <div class="btnRow" style="margin-top:8px">
+        <button class="btn primary" id="toggleAll">Toggle All</button>
+        <button class="btn" id="quickHearts">Hearts Mode</button>
+        <button class="btn" id="quickMatrix">Matrix Mode</button>
+        <button class="btn" id="quickRomantic">Romantic Mode</button>
+      </div>
+
+      <hr style="border:none;border-top:1px dashed rgba(0,255,120,0.06);margin:12px 0">
+
+      <div style="font-size:13px;color:#cffff0;font-weight:700;margin-bottom:6px">Customize Text</div>
+      <input id="customText" placeholder="Type your message (I LOVE YOU ❤️)" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,255,120,0.06);background:transparent;color:#dfffd8;margin-bottom:8px"/>
+      <div style="display:flex;gap:8px">
+        <button class="btn primary" id="applyTextBtn">Apply Text</button>
+        <button class="btn" id="fontIncrease">A+</button>
+        <button class="btn" id="fontDecrease">A-</button>
+      </div>
+
+      <hr style="border:none;border-top:1px dashed rgba(0,255,120,0.06);margin:12px 0">
+
+      <div style="font-size:13px;color:#cffff0;font-weight:700;margin-bottom:6px">Performance</div>
+      <div style="font-size:12px;color:#bfffbf;margin-bottom:6px">If page slows, disable heavy items: matrix, particles, hearts, confetti, cube, cube spin.</div>
+    </div>
+
+  </div>
+
+<script>
+/*
+  Mega Effects Controller JS
+  - Creates ~50 effect toggles, many CSS classes + canvas particle systems
+  - Lightweight but feature-rich demo
+*/
+
+/* ---------- Effect registry (name, label, onEnable, onDisable) ---------- */
+const effects = [];
+
+const bigText = document.getElementById('bigText');
+const wrap = document.getElementById('wrap');
+const matrixCanvas = document.getElementById('matrixCanvas');
+const particleCanvas = document.getElementById('particleCanvas');
+const blobLayer = document.getElementById('blobLayer');
+const heartLayer = document.getElementById('heartLayer');
+const tinyParticlesLayer = document.getElementById('tinyParticlesLayer');
+const trailLayer = document.getElementById('trailLayer');
+const rippleWave = document.getElementById('rippleWave');
+
+let matrixCtx = matrixCanvas.getContext('2d');
+let particleCtx = particleCanvas.getContext('2d');
+let W = innerWidth, H = innerHeight;
+matrixCanvas.width = W; matrixCanvas.height = H;
+particleCanvas.width = W; particleCanvas.height = H;
+window.addEventListener('resize', ()=>{ W = innerWidth; H = innerHeight; matrixCanvas.width=W;matrixCanvas.height=H;particleCanvas.width=W;particleCanvas.height=H })
+
+/* ---------- Utilities ---------- */
+function rand(min,max){ return Math.random()*(max-min)+min }
+function choice(arr){ return arr[Math.floor(Math.random()*arr.length)] }
+
+/* ---------- Effect implementations ---------- */
+
+/* 1. Neon pulse (text) */
+effects.push({
+  id:'neonPulse', label:'Neon Pulse (Text)',
+  enable(){ bigText.classList.add('glowPulse') },
+  disable(){ bigText.classList.remove('glowPulse') }
+});
+
+/* 2. Heartbeat (text) */
+effects.push({
+  id:'heartbeat', label:'Heartbeat Pulse',
+  enable(){ bigText.classList.add('heartbeat') },
+  disable(){ bigText.classList.remove('heartbeat') }
+});
+
+/* 3. Matrix rain (canvas) */
+let matrixCols = [];
+let matrixAnim=null;
+effects.push({
+  id:'matrixRain', label:'Matrix Rain',
+  enable(){ startMatrix() },
+  disable(){ stopMatrix() }
+});
+
+/* 4. Floating hearts (DOM) */
+let heartsArr=[];
+effects.push({
+  id:'floatingHearts', label:'Floating Hearts',
+  enable(){ startHearts() },
+  disable(){ stopHearts() }
+});
+
+/* 5. Particle burst (canvas) */
+let particles=[]; let particleAnim=null;
+effects.push({
+  id:'particleBurst', label:'Particle Burst',
+  enable(){ startParticles() },
+  disable(){ stopParticles() }
+});
+
+/* 6. Glitch text */
+effects.push({
+  id:'glitch', label:'Glitch Text',
+  enable(){ bigText.classList.add('glitch') },
+  disable(){ bigText.classList.remove('glitch') }
+});
+
+/* 7. Chromatic aberration */
+effects.push({
+  id:'chromatic', label:'Chromatic Aberration',
+  enable(){ bigText.classList.add('chromatic') },
+  disable(){ bigText.classList.remove('chromatic') }
+});
+
+/* 8. Shimmer */
+effects.push({
+  id:'shimmer', label:'Shimmer Overlay',
+  enable(){ bigText.classList.add('shimmer') },
+  disable(){ bigText.classList.remove('shimmer') }
+});
+
+/* 9. VHS scanlines */
+effects.push({
+  id:'vhs', label:'VHS Scanlines',
+  enable(){ wrap.classList.add('vhs') },
+  disable(){ wrap.classList.remove('vhs') }
+});
+
+/* 10. Rotating border */
+effects.push({
+  id:'rotBorder', label:'Rotating Border Glow',
+  enable(){ document.querySelector('.mainPlate').classList.add('rotBorder') },
+  disable(){ document.querySelector('.mainPlate').classList.remove('rotBorder') }
+});
+
+/* 11. Ripple under cursor */
+let rippleActive=false;
+effects.push({
+  id:'ripple', label:'Ripple Wave',
+  enable(){ rippleActive=true; rippleWave.style.opacity=1 },
+  disable(){ rippleActive=false; rippleWave.style.opacity=0 }
+});
+
+/* 12. Floating blobs */
+let blobEls=[];
+effects.push({
+  id:'blobs', label:'Floating Blobs',
+  enable(){ createBlobs() },
+  disable(){ clearBlobs() }
+});
+
+/* 13. Cursor trail */
+let trailDots=[];
+effects.push({
+  id:'cursorTrail', label:'Cursor Trail',
+  enable(){ startTrail() },
+  disable(){ stopTrail() }
+});
+
+/* 14. Tiny floating particles (DOM) */
+let tinyParts=[];
+effects.push({
+  id:'tinyParticles', label:'Tiny Floating Dots',
+  enable(){ createTinyParticles() },
+  disable(){ clearTinyParticles() }
+});
+
+/* 15. Neon underline */
+effects.push({
+  id:'neonUnder', label:'Neon Underline',
+  enable(){ bigText.classList.add('neonUnder') },
+  disable(){ bigText.classList.remove('neonUnder') }
+});
+
+/* 16. 3D cube */
+let cubeWrap;
+effects.push({
+  id:'cube3D', label:'3D Spinning Cube',
+  enable(){ addCube() },
+  disable(){ removeCube() }
+});
+
+/* 17. Chromatic rotate (color cycling) */
+let colorCycleAnim;
+effects.push({
+  id:'colorCycle', label:'Color Cycle (Hue)',
+  enable(){ startColorCycle() },
+  disable(){ stopColorCycle() }
+});
+
+/* 18. Confetti quick burst */
+effects.push({
+  id:'confetti', label:'Confetti Burst',
+  enable(){ confetti(120) },
+  disable(){ /* one-shot */ }
+});
+
+/* 19. Floating text shadow layers */
+effects.push({
+  id:'shadowLayers', label:'Fancy Shadow Layers',
+  enable(){ bigText.style.textShadow='0 0 6px rgba(0,255,120,0.2), 0 0 40px rgba(255,70,150,0.06)' },
+  disable(){ bigText.style.textShadow='' }
+});
+
+/* 20. Shaking stamp (vibrate) */
+let vibInt;
+effects.push({
+  id:'vibrate', label:'Vibrate Shake',
+  enable(){ vibInt = setInterval(()=>{ bigText.style.transform = `translate(${rand(-4,4)}px,${rand(-4,4)}px)` }, 80) },
+  disable(){ clearInterval(vibInt); bigText.style.transform='' }
+});
+
+/* 21. Floating rainbow gradient animation (bg) */
+let gradientAnim;
+effects.push({
+  id:'rainbow', label:'Rotating Rainbow',
+  enable(){ startGradient() },
+  disable(){ stopGradient() }
+});
+
+/* 22. Lens flare (svg-like) */
+let flare;
+effects.push({
+  id:'flare', label:'Lens Flare',
+  enable(){ addFlare() },
+  disable(){ removeFlare() }
+});
+
+/* 23. Sparkles around text (DOM) */
+let sparkleInt;
+effects.push({
+  id:'sparkles', label:'Sparkles',
+  enable(){ startSparkles() },
+  disable(){ stopSparkles() }
+});
+
+/* 24. Floating bubbles */
+let bubbleInt;
+effects.push({
+  id:'bubbles', label:'Bubbles Rise',
+  enable(){ startBubbles() },
+  disable(){ stopBubbles() }
+});
+
+/* 25. Tilt 3D (mouse) */
+let tiltActive=false;
+effects.push({
+  id:'tilt', label:'3D Tilt',
+  enable(){ tiltActive=true },
+  disable(){ tiltActive=false; document.querySelector('.mainPlate').style.transform='' }
+});
+
+/* 26. Text typewriter (auto) */
+let typeTimer;
+effects.push({
+  id:'typewriter', label:'Typewriter Text',
+  enable(){ typewriterStart() },
+  disable(){ typewriterStop() }
+});
+
+/* 27. Fisheye / vignette */
+effects.push({
+  id:'vignette', label:'Vignette / Fisheye',
+  enable(){ document.body.style.background='radial-gradient(circle at 10% 10%, #001100 0%, #000000 50%)' },
+  disable(){ document.body.style.background='' }
+});
+
+/* 28. Bloom (blur glow) */
+effects.push({
+  id:'bloom', label:'Bloom Glow',
+  enable(){ bigText.style.filter='blur(0.6px) saturate(1.2)' },
+  disable(){ bigText.style.filter='' }
+});
+
+/* 29. Curtain reveal animation */
+effects.push({
+  id:'curtain', label:'Curtain Reveal',
+  enable(){ curtainOpen() },
+  disable(){ /* one-shot */ }
+});
+
+/* 30. Flip 3D (card flip) */
+let flipped=false;
+effects.push({
+  id:'flip', label:'3D Flip',
+  enable(){ flipCard(true) },
+  disable(){ flipCard(false) }
+});
+
+/* 31. Spark trail on mouse */
+let sparkTrailActive=false;
+effects.push({
+  id:'sparkTrail', label:'Spark Trail',
+  enable(){ sparkTrailActive=true },
+  disable(){ sparkTrailActive=false }
+});
+
+/* 32. Rainbow text stroke */
+effects.push({
+  id:'rainbowStroke', label:'Rainbow Stroke',
+  enable(){ bigText.style.webkitTextStroke='1px rgba(0,0,0,0.12)'; bigText.style.background='linear-gradient(90deg,#00ff90,#ff6fa8)'; bigText.style.webkitBackgroundClip='text'; bigText.style.color='transparent' },
+  disable(){ bigText.style.webkitTextStroke=''; bigText.style.background=''; bigText.style.webkitBackgroundClip=''; bigText.style.color='' }
+});
+
+/* 33. Spark rings */
+effects.push({
+  id:'rings', label:'Pulse Rings',
+  enable(){ ringPulse() },
+  disable(){ /* one-shot */ }
+});
+
+/* 34. Wave text (wavy) */
+effects.push({
+  id:'wave', label:'Wavy Text',
+  enable(){ waveText(true) },
+  disable(){ waveText(false) }
+});
+
+/* 35. Starfield */
+let stars=[];
+effects.push({
+  id:'stars', label:'Starfield',
+  enable(){ startStars() },
+  disable(){ stopStars() }
+});
+
+/* 36. Mosaic blur */
+effects.push({
+  id:'mosaic', label:'Mosaic / Pixelate',
+  enable(){ wrap.style.filter='contrast(1.05) saturate(1.05) blur(0.6px)'; wrap.style.imageRendering='pixelated' },
+  disable(){ wrap.style.filter=''; wrap.style.imageRendering='' }
+});
+
+/* 37. Flicker (old neon) */
+let flickerInt;
+effects.push({
+  id:'flicker', label:'Flicker Neon',
+  enable(){ flickerInt=setInterval(()=>{ bigText.style.opacity = (Math.random()>0.08?1:rand(0.3,0.8)) }, 160) },
+  disable(){ clearInterval(flickerInt); bigText.style.opacity=1 }
+});
+
+/* 38. Zoom burst */
+effects.push({
+  id:'zoomBurst', label:'Zoom Burst',
+  enable(){ zoomBurst() },
+  disable(){ /* one-shot */ }
+});
+
+/* 39. Pixel scanline sweep */
+effects.push({
+  id:'scanline', label:'Scanline Sweep',
+  enable(){ startScanline() },
+  disable(){ stopScanline() }
+});
+
+/* 40. Floating images (demo) */
+let floatImgs=[];
+effects.push({
+  id:'floatImgs', label:'Floating Photos',
+  enable(){ addFloatingImages() },
+  disable(){ removeFloatingImages() }
+});
+
+/* 41. Morse like pulse (dot-dash) */
+effects.push({
+  id:'morse', label:'Morse Pulse',
+  enable(){ startMorse() },
+  disable(){ stopMorse() }
+});
+
+/* 42. Rainbow trail mouse */
+effects.push({
+  id:'rainbowTrail', label:'Rainbow Trail',
+  enable(){ rainbowTrailActive=true },
+  disable(){ rainbowTrailActive=false; clearTrails() }
+});
+let rainbowTrailActive=false;
+
+/* 43. Heart beat background (pulsing bg) */
+effects.push({
+  id:'bgPulse', label:'Background Pulse',
+  enable(){ startBgPulse() },
+  disable(){ stopBgPulse() }
+});
+
+/* 44. 3D text extrusion */
+effects.push({
+  id:'extrude', label:'3D Text Extrude',
+  enable(){ bigText.style.textShadow = '1px 1px 0 rgba(0,0,0,0.8), 2px 2px 0 rgba(0,0,0,0.7), 4px 4px 12px rgba(0,0,0,0.6)' },
+  disable(){ bigText.style.textShadow='' }
+});
+
+/* 45. Slide-in particles */
+effects.push({
+  id:'slideParticles', label:'Slide Particles',
+  enable(){ slideParticles() },
+  disable(){ /* one-shot */ }
+});
+
+/* 46. Fireworks */
+effects.push({
+  id:'fireworks', label:'Fireworks',
+  enable(){ fireworks(6) },
+  disable(){ /* one-shot */ }
+});
+
+/* 47. Noise overlay intensify */
+effects.push({
+  id:'noise', label:'Noise Overlay',
+  enable(){ document.querySelector('.staticNoise').style.opacity=0.12 },
+  disable(){ document.querySelector('.staticNoise').style.opacity=0.03 }
+});
+
+/* 48. Polaroid stamp */
+effects.push({
+  id:'stamp', label:'Polaroid Stamp',
+  enable(){ stampEffect() },
+  disable(){ removeStamp() }
+});
+
+/* 49. Curtain stripes */
+effects.push({
+  id:'stripes', label:'Stripe Curtain',
+  enable(){ addStripes() },
+  disable(){ removeStripes() }
+});
+
+/* 50. Slow motion (time slow) */
+let slow=false;
+effects.push({
+  id:'slow', label:'Slow Motion',
+  enable(){ document.querySelectorAll('*').forEach(n=>n.style.transitionDuration='0.6s'); slow=true },
+  disable(){ document.querySelectorAll('*').forEach(n=>n.style.transitionDuration='0.18s'); slow=false }
+});
+
+/* ---------- UI populate ---------- */
+const effectsList = document.getElementById('effectsList');
+effects.forEach(e=>{
+  const id = e.id;
+  const wrapItem = document.createElement('label');
+  wrapItem.className='effectItem';
+  wrapItem.innerHTML = `<input type="checkbox" id="chk_${id}"><span style="font-size:13px">${e.label}</span>`;
+  effectsList.appendChild(wrapItem);
+  document.getElementById(`chk_${id}`).addEventListener('change', (ev)=>{
+    if(ev.target.checked) e.enable(); else e.disable();
+  });
+});
+
+/* ---------- Quick buttons ---------- */
+document.getElementById('allBtn').addEventListener('click', ()=>{
+  effects.forEach(e=>{ document.getElementById('chk_'+e.id).checked = true; e.enable() })
+});
+document.getElementById('stopAllBtn').addEventListener('click', ()=>{
+  effects.forEach(e=>{ document.getElementById('chk_'+e.id).checked = false; e.disable() })
+});
+document.getElementById('toggleAll').addEventListener('click', ()=>{
+  const any = effects.some(e=> document.getElementById('chk_'+e.id).checked );
+  if(any){ effects.forEach(e=>{ document.getElementById('chk_'+e.id).checked=false; e.disable() }) }
+  else{ effects.forEach(e=>{ document.getElementById('chk_'+e.id).checked=true; e.enable() }) }
+});
+document.getElementById('randomBtn').addEventListener('click', ()=>{
+  // random 8 effects
+  effects.forEach(e=>{ document.getElementById('chk_'+e.id).checked=false; e.disable() })
+  const shuffled = effects.sort(()=>0.5-Math.random());
+  shuffled.slice(0,9).forEach(e=>{ document.getElementById('chk_'+e.id).checked=true; e.enable() })
+});
+document.getElementById('quickHearts').addEventListener('click', ()=>{ ['floatingHearts','sparkles','confetti','bloom','love'].forEach(id=>toggleById(id,true)) });
+document.getElementById('quickMatrix').addEventListener('click', ()=>{ ['matrixRain','particleBurst','vhs','matrixRain','scanline'].forEach(id=>toggleById(id,true)) });
+document.getElementById('quickRomantic').addEventListener('click', ()=>{ ['floatingHearts','rainbow','bloom','sparkles','bgPulse'].forEach(id=>toggleById(id,true)) });
+
+function toggleById(id, enable=true){
+  const el = effects.find(x=>x.id===id);
+  if(!el) return;
+  const chk = document.getElementById('chk_'+id);
+  chk.checked = !!enable;
+  if(enable) el.enable(); else el.disable();
+}
+
+/* ---------- Text controls ---------- */
+document.getElementById('applyTextBtn').addEventListener('click', ()=>{
+  const txt = document.getElementById('customText').value.trim() || 'I LOVE YOU ❤️';
+  bigText.textContent = txt;
+  bigText.setAttribute('data-text', txt);
+});
+document.getElementById('fontIncrease').addEventListener('click', ()=>{ adjustFont(6) });
+document.getElementById('fontDecrease').addEventListener('click', ()=>{ adjustFont(-6) });
+function adjustFont(delta){
+  const cur = parseInt(window.getComputedStyle(bigText).fontSize);
+  bigText.style.fontSize = Math.max(28, cur + delta) + 'px';
+}
+
+/* ---------- Save image & text ---------- */
+document.getElementById('saveBtn').addEventListener('click', saveCanvasImage);
+document.getElementById('downloadBtn').addEventListener('click', ()=>{
+  const content = `${bigText.textContent}\n\n— ${new Date().toLocaleString()}`;
+  const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download='wish.txt'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+/* ---------- KEY SHORTCUTS ---------- */
+window.addEventListener('keydown',(e)=>{
+  if(e.key==='1') document.getElementById('allBtn').click();
+  if(e.key==='2') document.getElementById('randomBtn').click();
+  if(e.key==='3') document.getElementById('stopAllBtn').click();
+  if(e.key.toLowerCase()==='c') confetti(100);
+});
+
+/* ================= EFFECT IMPLEMENTATIONS DETAILS ================= */
+
+/* MATRIX */
+function startMatrix(){
+  const cols = Math.floor(W/15);
+  matrixCols = Array(cols).fill(1);
+  matrixAnim = requestAnimationFrame(drawMatrix);
+}
+function stopMatrix(){
+  cancelAnimationFrame(matrixAnim);
+  matrixCtx.clearRect(0,0,W,H);
+}
+function drawMatrix(){
+  matrixCtx.fillStyle = 'rgba(0,0,0,0.06)';
+  matrixCtx.fillRect(0,0,W,H);
+  const fontSize = 14;
+  matrixCtx.font = fontSize+'px monospace';
+  for(let i=0;i<matrixCols.length;i++){
+    const text = String.fromCharCode(0x30A0 + Math.random()*96);
+    const x = i*15;
+    const y = matrixCols[i]*fontSize;
+    matrixCtx.fillStyle = 'rgba(0,255,120,'+ (Math.random()*0.8+0.2) +')';
+    matrixCtx.fillText(text, x, y);
+    matrixCols[i]++;
+    if(y > H && Math.random()>0.975) matrixCols[i]=0;
+  }
+  matrixAnim = requestAnimationFrame(drawMatrix);
+}
+
+/* HEARTS */
+function startHearts(){
+  stopHearts();
+  heartsArr = [];
+  for(let i=0;i<16;i++){ createHeart(true) }
+  // floating
+  heartsArr.forEach(h=>{
+    h.int = setInterval(()=>{ h.el.style.transform = `translate(${Math.sin((Date.now()+h.offset)/1200)*16}px, ${-h.y}px) rotate(${h.rot}deg) scale(${h.scale})` }, 40)
+  })
+}
+function createHeart(init=false){
+  const el = document.createElement('div');
+  el.className='heart';
+  el.innerHTML = `<svg viewBox="0 0 24 24" width="48" height="48"><path d="M12 21s-7.5-4.35-10-7.14C-1.5 10.13 2 6 6 6c2.21 0 3.5 1.23 4 2.09C10.5 7.23 11.79 6 14 6c4 0 7.5 4.13 4 7.86C19.5 16.65 12 21 12 21z" fill="#ff6fa8" /></svg>`;
+  el.style.left = Math.random()*90+'%';
+  const scale = rand(0.5,1.06); el.style.transform = `translateY(0) scale(${scale})`;
+  el.style.opacity = ''+rand(0.6,0.98);
+  heartLayer.appendChild(el);
+  const h = { el, y: rand(60,520), rot: rand(-12,12), scale, offset: rand(0,400) };
+  heartsArr.push(h);
+  if(!init){
+    h.int = setInterval(()=>{ h.el.style.transform = `translate(${Math.sin((Date.now()+h.offset)/1200)*12}px, ${-h.y}px) rotate(${h.rot}deg) scale(${h.scale})` }, 40)
+  }
+}
+function stopHearts(){
+  heartsArr.forEach(h=>{ clearInterval(h.int); if(h.el) h.el.remove() })
+  heartsArr=[]; heartLayer.innerHTML='';
+}
+
+/* PARTICLES */
+function startParticles(){
+  particles = [];
+  cancelAnimationFrame(particleAnim);
+  for(let i=0;i<160;i++){
+    particles.push({x:rand(0,W), y:rand(0,H), vx:rand(-0.6,0.6), vy:rand(-0.1,0.8), s:rand(1,4), c:`rgba(0,255,120,${rand(0.06,0.6)})`})
+  }
+  function loop(){
+    particleCtx.clearRect(0,0,W,H);
+    particles.forEach(p=>{
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0) p.x=W; if(p.x>W) p.x=0; if(p.y>H) p.y=0;
+      particleCtx.beginPath();
+      particleCtx.fillStyle = p.c;
+      particleCtx.arc(p.x,p.y,p.s,0,Math.PI*2); particleCtx.fill();
+    });
+    particleAnim = requestAnimationFrame(loop);
+  }
+  loop();
+}
+function stopParticles(){ cancelAnimationFrame(particleAnim); particleCtx.clearRect(0,0,W,H); particles=[] }
+
+/* 3D Cube */
+function addCube(){
+  if(document.querySelector('.cubeWrap')) return;
+  cubeWrap = document.createElement('div'); cubeWrap.className='cubeWrap'; cubeWrap.style.position='absolute'; cubeWrap.style.right='22px'; cubeWrap.style.top='24px'; cubeWrap.style.zIndex=30;
+  const cube = document.createElement('div'); cube.className='cube';
+  for(let i=0;i<6;i++){ const f = document.createElement('div'); f.className='cubeFace'; f.textContent = i%2? '❤':'GH'; cube.appendChild(f) }
+  cubeWrap.appendChild(cube); document.querySelector('.card').appendChild(cubeWrap);
+}
+function removeCube(){ if(cubeWrap) cubeWrap.remove(); cubeWrap=null }
+
+/* BLOBS */
+function createBlobs(){
+  clearBlobs();
+  for(let i=0;i<6;i++){
+    const b=document.createElement('div'); b.className='blob'; b.style.width= `${rand(160,420)}px`; b.style.height=`${rand(120,300)}px`;
+    b.style.left=`${rand(-6,80)}%`; b.style.top=`${rand(-6,80)}%`;
+    b.style.background = i%2? 'radial-gradient(circle,#00ff90,#002)':'radial-gradient(circle,#ff6fa8,#001)';
+    blobLayer.appendChild(b);
+    blobEls.push(b);
+    animateBlob(b);
+  }
+}
+function animateBlob(b){
+  let t = 0;
+  function step(){ t+=0.01; b.style.transform = `translateY(${Math.sin(t+Math.random())*10}px) rotate(${Math.sin(t)*6}deg)`; b._anim = requestAnimationFrame(step) }
+  step();
+}
+function clearBlobs(){ blobEls.forEach(b=>{ cancelAnimationFrame(b._anim); b.remove() }); blobEls=[]; blobLayer.innerHTML='' }
+
+/* Cursor Trail */
+function startTrail(){
+  window.addEventListener('mousemove', trailMove);
+}
+function stopTrail(){
+  window.removeEventListener('mousemove', trailMove);
+  trailLayer.innerHTML='';
+}
+function trailMove(e){
+  const d = document.createElement('div'); d.className='trailDot'; d.style.left=e.clientX+'px'; d.style.top=e.clientY+'px'; d.style.background='radial-gradient(circle,#00ff90,#ff6fa8)'; d.style.opacity='0.95';
+  trailLayer.appendChild(d);
+  setTimeout(()=> d.style.opacity='0', 60);
+  setTimeout(()=> d.remove(), 800);
+}
+
+/* Tiny particles DOM */
+function createTinyParticles(){
+  clearTinyParticles();
+  for(let i=0;i<80;i++){
+    const p = document.createElement('div'); p.className='tinyParticle'; p.style.left=rand(2,98)+'%'; p.style.top=rand(2,98)+'%'; p.style.background='rgba(0,255,120,0.7)'; p.style.width='6px'; p.style.height='6px';
+    tinyParticlesLayer.appendChild(p);
+    tinyParts.push(p);
+    animateTiny(p);
+  }
+}
+function animateTiny(p){ let t=0; function s(){ t+=0.01; p.style.transform=`translateY(${Math.sin(t)*6}px)`; p._a = requestAnimationFrame(s) } s() }
+function clearTinyParticles(){ tinyParts.forEach(p=>{ cancelAnimationFrame(p._a); p.remove() }); tinyParts=[]; tinyParticlesLayer.innerHTML='' }
+
+/* Cube done earlier */
+
+/* Gradient animated background */
+let gradInt;
+function startGradient(){
+  let ang=0;
+  gradInt = setInterval(()=>{ ang+=2; document.querySelector('.mainPlate').style.background = `linear-gradient(${ang}deg, rgba(0,255,120,0.06), rgba(255,70,150,0.04))` }, 120);
+}
+function stopGradient(){ clearInterval(gradInt); document.querySelector('.mainPlate').style.background='linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.28))' }
+
+/* Flare */
+function addFlare(){ if(flare) return; flare = document.createElement('div'); flare.style.position='absolute'; flare.style.width='240px'; flare.style.height='240px'; flare.style.right='8%'; flare.style.top='8%'; flare.style.borderRadius='50%'; flare.style.background='radial-gradient(circle,#ff6fa8 0%, transparent 40%)'; flare.style.filter='blur(28px)'; flare.style.opacity=0.9; flare.style.mixBlendMode='screen'; document.querySelector('.card').appendChild(flare) }
+function removeFlare(){ if(flare) flare.remove(); flare=null }
+
+/* Sparkles */
+function startSparkles(){ sparkleInt = setInterval(()=>{ const s=document.createElement('div'); s.className='trailDot'; s.style.left=rand(20,80)+'%'; s.style.top=rand(20,80)+'%'; s.style.width='6px'; s.style.height='6px'; s.style.background='radial-gradient(circle,#fff,#ff6fa8)'; s.style.opacity='0.9'; document.querySelector('.card').appendChild(s); setTimeout(()=>s.remove(),1200) }, 120) }
+function stopSparkles(){ clearInterval(sparkleInt) }
+
+/* Bubbles */
+function startBubbles(){ bubbleInt = setInterval(()=>{ const b=document.createElement('div'); b.style.position='absolute'; b.style.left=rand(10,90)+'%'; b.style.bottom='-40px'; b.style.width=rand(10,60)+'px'; b.style.height=b.style.width; b.style.borderRadius='50%'; b.style.background='rgba(0,255,120,0.06)'; b.style.zIndex=5; document.querySelector('.card').appendChild(b); const dur=rand(4000,9000); b.animate([{transform:'translateY(0)'},{transform:`translateY(-${rand(360,720)}px)`}],{duration:dur,iterations:1}); setTimeout(()=>b.remove(),dur) }, 300) }
+function stopBubbles(){ clearInterval(bubbleInt) }
+
+/* Tilt */
+document.addEventListener('mousemove', e=>{ if(!tiltActive) return; const rect=document.querySelector('.mainPlate').getBoundingClientRect(); const cx = rect.left+rect.width/2; const cy = rect.top+rect.height/2; const dx=(e.clientX-cx)/rect.width; const dy=(e.clientY-cy)/rect.height; document.querySelector('.mainPlate').style.transform = `rotateY(${dx*8}deg) rotateX(${ -dy*8 }deg) translateZ(6px)` })
+
+/* Typewriter */
+let fullText='';
+function typewriterStart(){
+  typeTimer && clearInterval(typeTimer);
+  fullText = bigText.textContent;
+  bigText.textContent = '';
+  let i=0;
+  typeTimer = setInterval(()=>{ bigText.textContent += fullText[i++]||''; if(i>fullText.length) clearInterval(typeTimer) }, 80)
+}
+function typewriterStop(){ clearInterval(typeTimer); bigText.textContent = fullText }
+
+/* Curtain */
+function curtainOpen(){
+  const c = document.createElement('div'); c.style.position='absolute'; c.style.inset='0'; c.style.background='linear-gradient(90deg, rgba(0,0,0,0.8), rgba(0,0,0,0.2))'; c.style.zIndex=80; document.getElementById('wrap').appendChild(c);
+  c.animate([{transform:'translateX(0)'},{transform:'translateX(100%)'}],{duration:1200,iterations:1,easing:'cubic-bezier(.2,.9,.2,1)'}).onfinish = ()=> c.remove();
+}
+
+/* Flip card */
+function flipCard(on){
+  const mp = document.querySelector('.mainPlate');
+  if(on){ mp.style.transformStyle='preserve-3d'; mp.style.transition='transform .9s'; mp.style.transform='rotateY(180deg)'; }
+  else{ mp.style.transform='rotateY(0deg)' }
+}
+
+/* Spark trail on mouse handled in mouse events below */
+
+/* Ring pulse */
+function ringPulse(){
+  const r = document.createElement('div'); r.style.position='absolute'; r.style.left='50%'; r.style.top='50%'; r.style.transform='translate(-50%,-50%)'; r.style.width='40px'; r.style.height='40px'; r.style.borderRadius='50%'; r.style.border='2px solid rgba(0,255,120,0.25)'; r.style.zIndex=25; r.style.pointerEvents='none'; document.querySelector('.card').appendChild(r);
+  r.animate([{transform:'translate(-50%,-50%) scale(1)', opacity:1},{transform:'translate(-50%,-50%) scale(8)', opacity:0}],{duration:1200,iterations:1}).onfinish=()=> r.remove();
+}
+
+/* Wave text */
+let waveInt;
+function waveText(on){
+  if(on){ let t=0; waveInt=setInterval(()=>{ t+=0.06; bigText.style.transform = `translateY(${Math.sin(t)*8}px)` }, 40) } else { clearInterval(waveInt); bigText.style.transform='' }
+}
+
+/* Starfield */
+let starAnim;
+function startStars(){
+  const canvas = particleCanvas;
+  const ctx = particleCtx;
+  const N=180; stars = Array.from({length:N}).map(()=>({x:rand(0,W),y:rand(0,H),z:rand(0.2,1),s:rand(0.6,2)}));
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    stars.forEach(s=>{
+      s.x += (s.z*0.4);
+      if(s.x>W) s.x=0; ctx.fillStyle=`rgba(255,255,255,${s.z})`; ctx.fillRect(s.x,s.y,s.s,s.s);
+    });
+    starAnim = requestAnimationFrame(loop);
+  }
+  loop();
+}
+function stopStars(){ cancelAnimationFrame(starAnim); particleCtx.clearRect(0,0,W,H); stars=[] }
+
+/* Flicker done earlier */
+
+/* Zoom burst */
+function zoomBurst(){
+  const el = document.querySelector('.mainPlate');
+  el.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:600,iterations:1});
+}
+
+/* Scanline sweep (one-time) */
+let scanInt;
+function startScanline(){
+  const s = document.createElement('div'); s.style.position='absolute'; s.style.left='0'; s.style.top='0'; s.style.width='100%'; s.style.height='100%'; s.style.background='linear-gradient(180deg, transparent, rgba(255,255,255,0.04), transparent)'; s.style.pointerEvents='none'; s.style.zIndex=90; document.getElementById('wrap').appendChild(s);
+  s.animate([{transform:'translateY(-100%)'},{transform:'translateY(100%)'}],{duration:1400,iterations:1}).onfinish=()=> s.remove();
+}
+function stopScanline(){ /* nothing */ }
+
+/* Floating images */
+function addFloatingImages(){
+  for(let i=0;i<4;i++){
+    const img = document.createElement('div'); img.style.position='absolute'; img.style.width='120px'; img.style.height='80px'; img.style.left=rand(4,86)+'%'; img.style.top=rand(6,76)+'%'; img.style.borderRadius='8px'; img.style.background='linear-gradient(180deg, rgba(0,255,120,0.06), rgba(255,70,150,0.02))'; img.style.zIndex=20; img.textContent='Photo'; img.style.display='grid'; img.style.placeItems='center'; img.style.fontWeight='800'; document.querySelector('.card').appendChild(img); floatImgs.push(img); animateFloatImg(img);
+  }
+}
+function animateFloatImg(img){ let t=0; function step(){ t+=0.02; img.style.transform=`translateY(${Math.sin(t)*8}px) rotate(${Math.sin(t)*3}deg)`; img._a=requestAnimationFrame(step) } step() }
+function removeFloatingImages(){ floatImgs.forEach(i=>{ cancelAnimationFrame(i._a); i.remove() }); floatImgs=[] }
+
+/* Morse pulse */
+let morseInt;
+function startMorse(){
+  let seq = [200,200,200,600,200,200,1200]; let i=0;
+  morseInt = setInterval(()=>{ ringPulse(); i++; if(i>seq.length*6) clearInterval(morseInt) }, 320)
+}
+function stopMorse(){ clearInterval(morseInt) }
+
+/* Heartbeat background */
+let bgPulseInt;
+function startBgPulse(){ let s=0; bgPulseInt=setInterval(()=>{ s = (s+0.06); document.body.style.background = `radial-gradient(circle at 10% 10%, rgba(0,20,10,${0.06+Math.abs(Math.sin(s))*0.08}), #000)` }, 80) }
+function stopBgPulse(){ clearInterval(bgPulseInt); document.body.style.background='' }
+
+/* Slide particles one-shot */
+function slideParticles(){
+  for(let i=0;i<28;i++){
+    const el = document.createElement('div'); el.style.position='absolute'; el.style.left=rand(4,96)+'%'; el.style.top='110%'; el.style.width='6px'; el.style.height='6px'; el.style.borderRadius='99px'; el.style.background=`rgba(${Math.floor(rand(0,60))},255,${Math.floor(rand(180,255))},0.9)`; document.getElementById('wrap').appendChild(el);
+    el.animate([{transform:'translateY(0)'},{transform:`translateY(-${rand(300,900)}px)`}],{duration:rand(1200,2600),easing:'cubic-bezier(.2,.9,.2,1)'}).onfinish=()=>el.remove();
+  }
+}
+
+/* Fireworks (canvas) */
+function fireworks(n=4){
+  // lightweight fireworks using particles on particleCanvas
+  const ctx = particleCtx;
+  let fw = [];
+  for(let i=0;i<n;i++){
+    fw.push({x:rand(W*0.2,W*0.8), y:rand(H*0.2,H*0.6), r:rand(40,120), color:`hsl(${rand(0,360)|0} 100% 60%)`, t:0, ps:[]});
+    const f = fw[fw.length-1];
+    for(let j=0;j<120;j++) f.ps.push({vx:rand(-4,4), vy:rand(-4,4), x:f.x, y:f.y, life:rand(800,1400)});
+  }
+  let start=null;
+  function loop(ts){
+    ctx.clearRect(0,0,W,H);
+    for(const f of fw){
+      f.t+=16;
+      f.ps.forEach(p=>{
+        p.x += p.vx; p.y += p.vy + 0.04; p.life -= 16;
+        ctx.beginPath(); ctx.fillStyle=f.color; ctx.globalAlpha = Math.max(0, p.life/1400); ctx.fillRect(p.x,p.y,2,2);
+      })
+    }
+    if(fw.some(f=>f.ps.some(p=>p.life>0))) requestAnimationFrame(loop);
+    else ctx.clearRect(0,0,W,H);
+  }
+  requestAnimationFrame(loop);
+}
+
+/* Confetti (canvas + DOM mix) */
+function confetti(amount=120){
+  // small DOM confetti for bright colors
+  for(let i=0;i<amount;i++){
+    const c = document.createElement('div'); c.style.position='absolute'; c.style.left=rand(10,90)+'%'; c.style.top='-6%'; c.style.width=rand(6,12)+'px'; c.style.height=rand(10,18)+'px'; c.style.background = choice(['#00ff90','#ff6fa8','#8be1ff','#ffd48b']); c.style.transform = `rotate(${rand(0,360)}deg)`; c.style.borderRadius='2px'; c.style.zIndex=100; document.body.appendChild(c);
+    const dur=rand(1400,2800);
+    c.animate([{transform:'translateY(0) rotate(0deg)', opacity:1},{transform:`translateY(${rand(40,120)}vh) rotate(${rand(180,720)}deg)`, opacity:0}],{duration:dur,iterations:1,easing:'cubic-bezier(.2,.9,.2,1)'}).onfinish=()=>c.remove();
+  }
+}
+
+/* Stamp effect */
+function stampEffect(){
+  const s = document.createElement('div'); s.style.position='absolute'; s.style.right='20px'; s.style.bottom='16px'; s.style.width='160px'; s.style.height='60px'; s.style.background='linear-gradient(90deg,#001,#022)'; s.style.border='4px solid rgba(255,255,255,0.06)'; s.style.display='grid'; s.style.placeItems='center'; s.style.fontWeight='900'; s.style.color='#ffeef8'; s.textContent='Limi Ka ❤ Porpse'; s.style.zIndex=120; document.querySelector('.card').appendChild(s); setTimeout(()=>s.animate([{transform:'scale(0.98)'},{transform:'scale(1.02)'},{transform:'scale(1)'}],{duration:600}).onfinish=()=>{},800); setTimeout(()=>s.remove(),6000)
+}
+function removeStamp(){ /* automatically removed */ }
+
+/* Stripes */
+let stripesEl;
+function addStripes(){ stripesEl = document.createElement('div'); stripesEl.style.position='absolute'; stripesEl.style.inset='0'; stripesEl.style.backgroundImage='repeating-linear-gradient(90deg, rgba(0,255,120,0.02) 0 12px, transparent 12px 24px)'; stripesEl.style.opacity=0.8; stripesEl.style.zIndex=2; document.getElementById('wrap').appendChild(stripesEl) }
+function removeStripes(){ if(stripesEl) stripesEl.remove(); stripesEl=null }
+
+/* Stars & scan done earlier */
+
+/* Wave / ring done */
+
+/* Floating images done */
+
+/* Stamp done */
+
+/* ---------- Extra interactive trails ---------- */
+let lastMouseTime = 0;
+window.addEventListener('mousemove', e=>{
+  // ripple center
+  if(rippleActive){
+    rippleWave.style.setProperty('--mx', (e.clientX / window.innerWidth * 100) + '%');
+    rippleWave.style.setProperty('--my', (e.clientY / window.innerHeight * 100) + '%');
+  }
+  // spark trail
+  if(sparkTrailActive && Date.now() - lastMouseTime > 24){
+    lastMouseTime = Date.now();
+    const d = document.createElement('div'); d.className='trailDot'; d.style.left=e.clientX+'px'; d.style.top=e.clientY+'px'; d.style.width='6px'; d.style.height='6px'; d.style.background=`radial-gradient(circle,#ff6fa8,#00ff90)`; document.body.appendChild(d);
+    d.animate([{opacity:1, transform:'translate(-50%,-50%) scale(1)'},{opacity:0, transform:'translate(-50%,-50%) scale(0.2)'}],{duration:600}).onfinish=()=>d.remove();
+  }
+
+  // rainbow trails
+  if(rainbowTrailActive){
+    const dot = document.createElement('div'); dot.className='trailDot'; dot.style.left=e.clientX+'px'; dot.style.top=e.clientY+'px'; dot.style.width='8px'; dot.style.height='8px';
+    dot.style.background = `radial-gradient(circle, hsl(${Math.floor((e.clientX/innerWidth)*360)} 100% 70%), transparent)`;
+    document.body.appendChild(dot); setTimeout(()=>dot.remove(),600);
+  }
+});
+
+/* ---------- Save as image (html2canvas-ish light) ---------- */
+async function saveCanvasImage(){
+  // render mainPlate to canvas by drawing node as image - use SVG foreignObject trick
+  const plate = document.querySelector('.mainPlate');
+  const rect = plate.getBoundingClientRect();
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${rect.width}' height='${rect.height}'>
+    <foreignObject width='100%' height='100%'>
+      ${new XMLSerializer().serializeToString(plate.cloneNode(true))}
+    </foreignObject>
+  </svg>`;
+  const img = new Image();
+  const svgBlob = new Blob([svg], {type:'image/svg+xml;charset=utf-8'});
+  const url = URL.createObjectURL(svgBlob);
+  img.onload = function(){
+    const c = document.createElement('canvas'); c.width = rect.width; c.height = rect.height;
+    const ctx = c.getContext('2d'); ctx.fillStyle='#000'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(img,0,0);
+    URL.revokeObjectURL(url);
+    c.toBlob(blob=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wish.png'; document.body.appendChild(a); a.click(); a.remove(); }, 'image/png');
+  }
+  img.src = url;
+}
+
+/* ---------- Misc helpers ---------- */
+function startScanlineLoop(){}
+function startStarsLoop(){}
+
+/* ---------- Small util features ---------- */
+function stampText(){
+  // quick text stamp near the plate
+  const n = document.createElement('div'); n.style.position='absolute'; n.style.right='30px'; n.style.top='30px'; n.textContent='Happy'; n.style.color='#ffeef8'; document.querySelector('.card').appendChild(n); setTimeout(()=>n.remove(),2800)
+}
+
+/* ---------- Random extras called via buttons / effects ---------- */
+function startSparkles(){ /* implemented earlier but used different name; ensure defined */ }
+
+/* ---------- Initialization (set default text) ---------- */
+document.getElementById('customText').value = bigText.textContent;
+
+/* ---------- Minimal cleanup on unload ---------- */
+window.addEventListener('beforeunload', ()=>{ stopMatrix(); stopParticles(); stopHearts(); stopStars() });
+
+</script>
+</body>
+</html>
